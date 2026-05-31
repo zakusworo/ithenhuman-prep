@@ -1,0 +1,39 @@
+name: skill-checks
+
+on:
+  push:
+    paths:
+      - "SKILL.md"
+      - "CHANGELOG.md"
+      - "README.md"
+      - "plugins/**"
+      - "scripts/**"
+      - ".github/workflows/skill-checks.yml"
+  pull_request:
+    paths:
+      - "SKILL.md"
+      - "CHANGELOG.md"
+      - "README.md"
+      - "plugins/**"
+      - "scripts/**"
+      - ".github/workflows/skill-checks.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version sync (SKILL.md, CHANGELOG, plugin.json)
+        run: bash scripts/check-version-sync.sh
+      - name: Bundled plugin copy matches SKILL.md
+        run: |
+          diff -u SKILL.md plugins/ithenhuman-prep/skills/ithenhuman-prep/SKILL.md \
+            || { echo "bundled plugin SKILL.md drifted; run scripts/sync-plugin-skill.sh" >&2; exit 1; }
+
+      - name: No em dashes or en dashes (house style)
+        run: |
+          if grep -rnP "[\x{2014}\x{2013}]" --include="*.md" .; then
+            echo "found em or en dashes; replace them per house style" >&2
+            exit 1
+          fi
+          echo "no em or en dashes found"

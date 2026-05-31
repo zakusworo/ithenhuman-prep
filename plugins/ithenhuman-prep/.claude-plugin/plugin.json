@@ -1,0 +1,12 @@
+{
+  "name": "ithenhuman-prep",
+  "description": "Audit academic manuscripts for similarity-detection risk before submission. Classifies risk tiers and suggests legitimate revisions or exclusion settings. For legitimate academic prep only.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Zulfikar Aji Kusworo"
+  },
+  "homepage": "https://github.com/zakusworo/ithenhuman-prep",
+  "repository": "https://github.com/zakusworo/ithenhuman-prep",
+  "license": "MIT",
+  "keywords": ["academic", "writing", "plagiarism-check", "similarity", "paraphrasing"]
+}

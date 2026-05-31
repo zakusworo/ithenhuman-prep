@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "zakusworo-skills",
+  "description": "Zulfikar Aji Kusworo's public Claude Code and OpenCode skills.",
+  "owner": {
+    "name": "Zulfikar Aji Kusworo"
+  },
+  "plugins": [
+    {
+      "name": "ithenhuman-prep",
+      "source": "./plugins/ithenhuman-prep",
+      "description": "Audit academic manuscripts for similarity-detection risk before submission. Classifies risk tiers and suggests legitimate revisions or exclusion settings. For legitimate academic prep only.",
+      "category": "productivity",
+      "keywords": ["academic", "writing", "plagiarism-check", "similarity", "paraphrasing"]
+    }
+  ]
+}
